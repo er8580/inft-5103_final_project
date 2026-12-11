@@ -1,0 +1,15 @@
+{% extends 'recipes/base.html' %}
+{% load static %}
+
+{% block content %}
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <select name='select_recipe_type'>
+            <option selected>Recipe type...</option>
+            <option value="custom">Custom Recipe</option>
+            <option value="online">Online Recipe</option>
+        </select>
+        <button type="submit">Upload CSV</button>
+    </form>
+{% endblock %}

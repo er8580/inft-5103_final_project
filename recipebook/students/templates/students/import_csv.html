@@ -1,0 +1,16 @@
+{% extends 'recipes/base.html' %}
+{% load static %}
+
+{% block content %}
+
+    <form action="{% url 'students:view_student_records' %}" method="get">
+        <button>Back (Reset)</button>
+    </form>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        
+        <button type="submit">Upload CSV</button>
+    </form>
+{% endblock %}

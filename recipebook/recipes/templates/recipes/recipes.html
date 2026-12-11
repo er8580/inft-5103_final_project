@@ -1,0 +1,50 @@
+{% extends 'recipes/base.html' %}
+
+{% block content %}
+
+<div class="recipes-button-container">
+    <div class="searchbar-container">
+        <form method="get" action="{% url 'search_recipes' %}">
+            <input type="search" name="query" placeholder="Search recipe titles...">
+            <button>Search</button>
+        </form>
+    </div>
+
+    <form method="get" action="{% url 'sort_recipes' %}">
+        <button>Sort by Recipe Type</button>
+    </form>
+
+    <form method="get" action="{% url 'display_custom_recipes' %}">
+        <button>Display Only Custom Recipes</button>
+    </form>
+
+    <form method="get" action="{% url 'display_online_recipes' %}">
+        <button>Display Only Online Recipes</button>
+    </form>
+
+    <form method="get" action="{% url 'export_recipes' %}">
+        <button>Export Recipes</button>
+    </form>
+    
+</div>
+
+<div class="grid-layout">
+    {% for recipe in recipes %}
+    <!-- Card displays courtesy of gharsh11032000 on uiverse.io -->
+    <!-- Source: https://uiverse.io/gharsh11032000/selfish-owl-57 -->
+     <a class="card-link" href="{% url 'recipe_detail' recipe.pk %}">
+        <div class="card">
+            {% if recipe.image %}
+                <img src="{{ recipe.image.url }}" width="300px" height="200px">
+            {% endif %}
+            <div class="card__content">
+                <p class="card__title">{{ recipe.title }}</p>
+            </div>
+        </div>
+        </a>
+        {% empty %}
+        <p>There are currently no recipes!</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

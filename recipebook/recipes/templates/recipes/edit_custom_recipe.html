@@ -1,0 +1,16 @@
+{% extends 'recipes/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<ul>
+    <li>{{ recipe.title }}</li>
+</ul>
+
+<form method="POST" action="{% url 'edit_recipe' recipe.pk %}">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="save">Save Changes</button>
+</form>
+
+{% endblock %}

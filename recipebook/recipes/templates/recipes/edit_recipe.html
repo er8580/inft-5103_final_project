@@ -1,0 +1,16 @@
+{% extends 'recipes/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<form method="POST" action="{% url 'edit_recipe' recipe.pk %}" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="save">Save Changes</button>
+</form>
+
+<form action="{% url 'recipe_detail' recipe.pk %}"> 
+    <button type="submit">Cancel</button>
+</form>
+
+{% endblock %}

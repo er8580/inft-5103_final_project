@@ -1,0 +1,10 @@
+{% extends 'recipes/base.html' %}
+{% load static %}
+
+{% block content %}
+<form method="POST" action="{% url 'post_online_recipe' %}" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Submit Recipe</button>
+</form>
+{% endblock %}

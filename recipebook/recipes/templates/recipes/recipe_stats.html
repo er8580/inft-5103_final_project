@@ -1,0 +1,21 @@
+{% extends 'recipes/base.html' %}
+
+{% block content %}
+    <h1>Recipe Statistics</h1>
+
+    <p>Total recipes: {{ total_recipes }}</p>
+    <p>Average rating of all recipes: {{ total_average_rating|floatformat:1|default:"No ratings yet." }}</p>
+    <p>Average rating of all custom recipes: {{ custom_recipe_average_rating|floatformat:1|default:"No ratings yet." }}</p>
+    <p>Average rating of all online recipes: {{ online_recipe_average_rating|floatformat:1|default:"No ratings yet." }}</p>
+    <p>Custom recipes: {{ custom_recipe_count }}</p>
+    <p>Online recipes: {{ online_recipe_count }}</p>
+
+    <h2>Custom Recipe vs. Online Recipe Counts</h2>
+    <img src="data:image/png;base64,{{ recipe_count_image }}">
+
+    <h2>Custom Recipe Ratings</h2>
+    <img src="data:image/png;base64,{{ custom_rating_image }}">
+
+    <h2>Online Recipe Ratings</h2>
+    <img src="data:image/png;base64,{{ online_rating_image }}">
+{% endblock %}

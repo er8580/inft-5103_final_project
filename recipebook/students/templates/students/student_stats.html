@@ -1,0 +1,15 @@
+{% extends 'recipes/base.html' %}
+
+{% block content %}
+    <h1>Student Statistics</h1>
+
+    <h2>Students per Program</h2>
+    <img src="data:image/png;base64,{{ program_count_image }}">
+
+    <h2>Students per Academic Year</h2>
+    <img src="data:image/png;base64,{{ academic_year_image }}">
+
+    <h2>Attendance and Score Correlation</h2>
+    <img src="data:image/png;base64,{{ attendance_score_image }}">
+
+{% endblock %}

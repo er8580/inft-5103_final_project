@@ -1,0 +1,28 @@
+{% extends 'recipes/base.html' %}
+{% load static %}
+
+{% block content %}
+<form action="{% url 'recipes_view' %}" method="get">
+    <button type="submit">Back (Default view)</button>
+</form>
+
+<div class="grid-layout">
+    {% for recipe in queryset %}
+    <!-- Card displays courtesy of gharsh11032000 on uiverse.io -->
+    <!-- Source: https://uiverse.io/gharsh11032000/selfish-owl-57 -->
+     <a class="card-link" href="{% url 'recipe_detail' recipe.pk %}">
+        <div class="card">
+            {% if recipe.image %}
+                <img src="{{ recipe.image.url }}" width="300px" height="200px">
+            {% endif %}
+            <div class="card__content">
+                <p class="card__title">{{ recipe.title }}</p>
+            </div>
+        </div>
+        </a>
+        {% empty %}
+        <p>No recipes found.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

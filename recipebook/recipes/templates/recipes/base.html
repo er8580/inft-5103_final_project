@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Book</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js@1.12.0/src/toastify.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js@1.12.0"></script> 
+    <link rel="stylesheet" href="{% static 'recipes/styles.css' %}">
+</head>
+
+<body>
+    <header>
+        <!-- Navbar layout courtesy of Peter Lunch -->
+        <!-- Source: https://www.peterlunch.com/blog/creating-a-simple-sticky-navbar-with-css-and-html -->
+        <div class="nav">       
+            <div class="nav-container">
+                <ul>
+                    <li><a href="{% url 'index' %}">Home</a></li>
+                    <li><a href="{% url 'recipes_view' %}">All Recipes</a></li>
+                    <li><a href="{% url 'recipe_stats' %}">Recipe Stats</a></li>
+                    <li class="dropdown">
+                        <button class="dropdown-button">Add Recipe</button>
+                        <div class="dropdown-content">
+                            <a href="{% url 'submit_custom_recipe' %}">Custom Recipe</a>
+                            <a href="{% url 'submit_online_recipe' %}">Online Recipe</a>
+                            <a href="{% url 'import_recipe' %}">Import Recipe</a>
+                        </div>
+                    </li>
+                    <li><a href="{% url 'students:index' %}">Student Data</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        {% if messages %}
+            <script>
+                {% for message in messages %}
+                    Toastify({
+                        text: "{{ message }}",
+                        duration: 5000,
+                        gravity: "top"
+                    }).showToast();
+                {% endfor %}
+            </script>
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+        
+    </main>
+    <footer>
+        <p>Recipe Book</p>
+    </footer>
+</body>
+</html>

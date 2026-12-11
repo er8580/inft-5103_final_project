@@ -1,0 +1,13 @@
+type,title,rating,ingredients,instructions,url
+custom,Baked potato,0,Test ingredients,Test instructions,
+custom,Cheeseburgers,1,"Buns, ground beef, sliced cheese",Roll ground beef into balls and smash down on hot pan until cooked as desired. Serve on top of buns with cheese on top,
+custom,Pancakes,5,"Eggs, baking powder, flour, sugar, milk, oil",Whisk all ingredients and a bowl and cook on a skillet,
+custom,Scrambled eggs,4,"Eggs, milk (optional), salt",Mix all ingredients together and cook in a pan over low heat,
+custom,Waffles,3,"Milk, butter, eggs, salt, baking powder, sugar, flour, vanilla extract"," ""Mix together ingredients in a bowl and put in waffle iron for 3 minutes""",
+custom,Cookies,2,"Butter, flour, eggs, salt, baking powder, baking soda, white sugar, brown sugar, vanilla extract, chocolate chips",Mix all ingredients together with a stand mixer. Roll dough into balls and bake,
+online,Rice,0,,,https://www.rice.org
+online,Lasagna,2,,,https://www.spendwithpennies.com/easy-homemade-lasagna/
+online,Fried Rice,3,,,https://www.seriouseats.com/easy-vegetable-fried-rice-recipe
+online,Hamburgers,4,,,https://www.aspicyperspective.com/best-hamburger-patty-recipe/
+online,Curry Goat,5,,,https://www.africanbites.com/jamaican-curry-goat/
+online,Chicken Noodle Soup,1,,,https://www.allrecipes.com/recipe/26460/quick-and-easy-chicken-noodle-soup/

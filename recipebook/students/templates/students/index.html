@@ -1,0 +1,22 @@
+{% extends 'recipes/base.html' %}
+
+{% load static %}
+
+{% block content %}
+    <form action="{% url 'students:import_csv' %}" method="get">
+        <button>Import student data here</button>
+    </form>
+
+    <form method="get" action="{% url 'students:export_csv' %}">
+        <button>Export student data</button>
+    </form>
+
+    <form method="get" action="{% url 'students:view_student_records' %}">
+        <button>View Student Records</button>
+    </form>
+
+    <form method="get" action="{% url 'students:student_stats' %}">
+        <button>View Student Stats</button>
+    </form>
+
+{% endblock %}

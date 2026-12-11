@@ -1,0 +1,42 @@
+{% extends 'recipes/base.html' %}
+
+{% block content %}
+<div>
+    <form action="{% url 'students:view_student_records' %}" method="get">
+        <button>Back (Reset)</button>
+    </form>
+</div>
+
+<table>
+    <tr>
+        <th>Student ID</th>
+        <th>Program</th>
+        <th>Academic Year</th>
+        <th>Study Hours Per Week</th>
+        <th>Attendance Percent</th>
+        <th>Assignment Score</th>
+        <th>Midterm Score</th>
+        <th>Final Exam Score</th>
+        <th>Overall Score</th>
+        <th>Grade</th>
+    </tr>
+    {% for student in students %}
+    <tr>
+        <td>{{ student.student_id }}</td>
+        <td>{{ student.program }}</td>
+        <td>{{ student.academic_year }}</td>
+        <td>{{ student.study_hours_per_week }}</td>
+        <td>{{ student.attendance_percent }}</td>
+        <td>{{ student.assignment_score }}</td>
+        <td>{{ student.midterm_score }}</td>
+        <td>{{ student.final_exam_score }}</td>
+        <td>{{ student.overall_score }}</td>
+        <td>{{ student.grade }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td>No student records yet.</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

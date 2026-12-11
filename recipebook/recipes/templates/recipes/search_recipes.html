@@ -1,0 +1,34 @@
+{% extends 'recipes/base.html' %}
+
+{% block content %}
+
+<div>
+    <form method="get" action="{% url 'search_recipes' %}">
+        <input type="search" name="query" value="{{ query }}" placeholder="Search recipe titles...">
+        <button>Search</button>
+    </form>
+    <form action="{% url 'recipes_view' %}" method="get">
+        <button type="submit">Back (Show All)</button>
+    </form>
+</div>
+
+<div class="grid-layout">
+    {% for recipe in recipes %}
+    <!-- Card displays courtesy of gharsh11032000 on uiverse.io -->
+    <!-- Source: https://uiverse.io/gharsh11032000/selfish-owl-57 -->
+     <a class="card-link" href="{% url 'recipe_detail' recipe.pk %}">
+        <div class="card">
+            {% if recipe.image %}
+                <img src="{{ recipe.image.url }}" width="300px" height="200px">
+            {% endif %}
+            <div class="card__content">
+                <p class="card__title">{{ recipe.title }}</p>
+            </div>
+        </div>
+        </a>
+            {% empty %}
+            <p>No recipes found.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}
