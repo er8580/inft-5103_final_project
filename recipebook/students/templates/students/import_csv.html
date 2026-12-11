@@ -3,8 +3,8 @@
 
 {% block content %}
 
-    <form action="{% url 'students:view_student_records' %}" method="get">
-        <button>Back (Reset)</button>
+    <form action="{% url 'students:index' %}" method="get">
+        <button>Back</button>
     </form>
 
     <form method="post" enctype="multipart/form-data">
