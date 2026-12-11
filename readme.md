@@ -34,4 +34,6 @@ The instructor-provided dataset is in the data_to_import folder.
 Users can add recipes of their choice to the database, import recipe data from a CSV file, filter/sort/search recipes via the Recipe View page, view statistics on the recipes they have in their database, and view visualizations of data trends.
 
 ## Known limitations
-The rating system for recipes is not implemented. The Recipe class has an attribute field for it, but it can only be interacted with via importing a CSV file. 
+- The rating system for recipes is not implemented. The Recipe class has an attribute field for it, but it can only be interacted with via importing a CSV file. Additionally, this field was initially meant to only accept integer values 1-5; no limitation is currently put in place.
+- Unless in the main student record view, student records cannot be sorted, filtered, or searched all at the same time.
+- Error handling could be more thorough.
